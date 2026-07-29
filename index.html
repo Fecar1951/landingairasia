@@ -1,0 +1,707 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Vuela a Asia con Felipe Carmona · Partner AirAsia MOVE</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400..800&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --navy:#0a1f2e;
+    --navy-2:#0f2a3d;
+    --navy-3:#14374d;
+    --red:#e4032e;
+    --red-dark:#b8021f;
+    --teal:#00b8a9;
+    --gold:#f2a93b;
+    --cream:#f7f4ee;
+    --ink:#0a1f2e;
+    --line:rgba(247,244,238,0.12);
+    --font-display:'Bricolage Grotesque', sans-serif;
+    --font-body:'Inter', sans-serif;
+    --font-mono:'JetBrains Mono', monospace;
+  }
+  *{margin:0;padding:0;box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    background:var(--navy);
+    color:var(--cream);
+    font-family:var(--font-body);
+    line-height:1.5;
+    overflow-x:hidden;
+  }
+  a{color:inherit;text-decoration:none;}
+  img{max-width:100%;display:block;}
+  .wrap{max-width:1180px;margin:0 auto;padding:0 24px;}
+  .eyebrow{
+    font-family:var(--font-mono);
+    font-size:12px;
+    letter-spacing:0.18em;
+    text-transform:uppercase;
+    color:var(--gold);
+    display:flex;align-items:center;gap:10px;
+    margin-bottom:14px;
+  }
+  .eyebrow::before{content:'';width:24px;height:1px;background:var(--gold);display:inline-block;}
+
+  /* ===== NAV ===== */
+  nav{
+    position:fixed;top:0;left:0;right:0;z-index:100;
+    padding:18px 0;
+    transition:background .3s ease, box-shadow .3s ease, padding .3s ease;
+  }
+  nav.scrolled{
+    background:rgba(10,31,46,0.92);
+    backdrop-filter:blur(10px);
+    box-shadow:0 1px 0 var(--line);
+    padding:12px 0;
+  }
+  nav .wrap{display:flex;align-items:center;justify-content:space-between;}
+  .logo{
+    font-family:var(--font-display);
+    font-weight:700;
+    font-size:20px;
+    letter-spacing:-0.01em;
+    display:flex;align-items:center;gap:8px;
+  }
+  .logo span{color:var(--red);}
+  .nav-links{display:flex;gap:32px;font-size:14px;font-weight:500;}
+  .nav-links a{opacity:0.8;transition:opacity .2s;}
+  .nav-links a:hover{opacity:1;color:var(--teal);}
+  .nav-cta{
+    background:var(--red);color:#fff;
+    padding:10px 20px;border-radius:100px;
+    font-size:14px;font-weight:600;
+    display:flex;align-items:center;gap:8px;
+    transition:transform .2s, background .2s;
+  }
+  .nav-cta:hover{background:var(--red-dark);transform:translateY(-1px);}
+  .nav-toggle{display:none;}
+
+  /* ===== HERO ===== */
+  .hero{
+    padding:170px 0 90px;
+    position:relative;
+    background:
+      radial-gradient(ellipse 900px 500px at 15% -10%, rgba(0,184,169,0.18), transparent 60%),
+      radial-gradient(ellipse 700px 500px at 100% 20%, rgba(228,3,46,0.14), transparent 60%),
+      var(--navy);
+  }
+  .hero .wrap{
+    display:grid;
+    grid-template-columns:1.1fr 0.9fr;
+    gap:60px;
+    align-items:center;
+  }
+  .hero h1{
+    font-family:var(--font-display);
+    font-size:clamp(38px,5vw,60px);
+    line-height:1.04;
+    font-weight:700;
+    letter-spacing:-0.02em;
+    margin-bottom:22px;
+  }
+  .hero h1 em{
+    font-style:normal;
+    background:linear-gradient(90deg,var(--teal),var(--gold));
+    -webkit-background-clip:text;
+    background-clip:text;
+    color:transparent;
+  }
+  .hero p.lead{
+    font-size:17px;
+    color:rgba(247,244,238,0.72);
+    max-width:480px;
+    margin-bottom:34px;
+  }
+  .hero-ctas{display:flex;gap:14px;flex-wrap:wrap;}
+  .btn{
+    padding:15px 28px;
+    border-radius:100px;
+    font-weight:600;
+    font-size:15px;
+    display:inline-flex;align-items:center;gap:10px;
+    transition:transform .2s ease, box-shadow .2s ease, background .2s ease;
+    cursor:pointer;border:none;
+  }
+  .btn-primary{background:var(--red);color:#fff;box-shadow:0 8px 24px -8px rgba(228,3,46,0.6);}
+  .btn-primary:hover{transform:translateY(-2px);box-shadow:0 12px 28px -8px rgba(228,3,46,0.75);}
+  .btn-ghost{background:rgba(247,244,238,0.06);border:1px solid var(--line);color:var(--cream);}
+  .btn-ghost:hover{background:rgba(247,244,238,0.1);transform:translateY(-2px);}
+  .btn-whatsapp{background:#25D366;color:#06280f;}
+  .btn-whatsapp:hover{background:#1ebc5a;transform:translateY(-2px);}
+
+  /* ===== SPLIT-FLAP BOARD (signature element) ===== */
+  .board{
+    background:var(--navy-2);
+    border:1px solid var(--line);
+    border-radius:16px;
+    padding:20px;
+    box-shadow:0 30px 60px -30px rgba(0,0,0,0.6);
+  }
+  .board-head{
+    display:flex;justify-content:space-between;align-items:center;
+    font-family:var(--font-mono);
+    font-size:11px;letter-spacing:0.1em;
+    text-transform:uppercase;
+    color:rgba(247,244,238,0.5);
+    padding:0 6px 14px;
+    border-bottom:1px solid var(--line);
+    margin-bottom:6px;
+  }
+  .board-head .dot{width:7px;height:7px;border-radius:50%;background:var(--teal);display:inline-block;margin-right:6px;box-shadow:0 0 0 3px rgba(0,184,169,0.2);animation:pulse 2s infinite;}
+  @keyframes pulse{0%,100%{opacity:1;}50%{opacity:0.4;}}
+  .row{
+    display:grid;
+    grid-template-columns:28px 1fr 92px;
+    gap:10px;
+    align-items:center;
+    padding:11px 6px;
+    font-family:var(--font-mono);
+    border-bottom:1px dashed rgba(247,244,238,0.08);
+  }
+  .row:last-child{border-bottom:none;}
+  .row .flight-no{color:var(--gold);font-size:12px;}
+  .row .dest{font-size:15px;font-weight:500;letter-spacing:0.01em;}
+  .row .dest small{display:block;font-size:11px;color:rgba(247,244,238,0.45);font-weight:400;margin-top:2px;}
+  .flap{
+    font-size:11px;
+    text-align:center;
+    padding:5px 0;
+    border-radius:4px;
+    background:rgba(0,184,169,0.14);
+    color:var(--teal);
+    letter-spacing:0.03em;
+  }
+  .flap.red{background:rgba(228,3,46,0.16);color:#ff6b85;}
+  .flap.gold{background:rgba(242,169,59,0.16);color:var(--gold);}
+  .flap.flip{animation:flipIn .5s ease;}
+  @keyframes flipIn{
+    0%{transform:rotateX(90deg);opacity:0;}
+    60%{transform:rotateX(-8deg);}
+    100%{transform:rotateX(0deg);opacity:1;}
+  }
+
+  /* ===== TICKER ===== */
+  .ticker-strip{
+    background:var(--red);
+    overflow:hidden;
+    white-space:nowrap;
+    border-top:1px solid rgba(255,255,255,0.15);
+    border-bottom:1px solid rgba(255,255,255,0.15);
+  }
+  .ticker-track{
+    display:inline-flex;
+    animation:scrollLeft 32s linear infinite;
+    padding:12px 0;
+  }
+  .ticker-track span{
+    font-family:var(--font-mono);
+    font-size:13px;
+    font-weight:600;
+    color:#fff;
+    padding:0 32px;
+    display:inline-flex;align-items:center;gap:8px;
+  }
+  .ticker-track span::after{content:'✈';opacity:.6;margin-left:32px;}
+  @keyframes scrollLeft{
+    0%{transform:translateX(0);}
+    100%{transform:translateX(-50%);}
+  }
+
+  /* ===== SECTION GENERIC ===== */
+  section{padding:100px 0;}
+  .section-head{max-width:640px;margin-bottom:56px;}
+  .section-head h2{
+    font-family:var(--font-display);
+    font-size:clamp(28px,3.4vw,42px);
+    font-weight:700;
+    letter-spacing:-0.01em;
+    line-height:1.1;
+  }
+  .section-head p{color:rgba(247,244,238,0.65);margin-top:14px;font-size:16px;}
+
+  /* ===== VALUE PROPS ===== */
+  .props{display:grid;grid-template-columns:repeat(3,1fr);gap:28px;}
+  .prop-card{
+    background:var(--navy-2);
+    border:1px solid var(--line);
+    border-radius:14px;
+    padding:32px 26px;
+  }
+  .prop-card .num{font-family:var(--font-mono);color:var(--gold);font-size:13px;margin-bottom:16px;}
+  .prop-card h3{font-family:var(--font-display);font-size:20px;margin-bottom:10px;font-weight:700;}
+  .prop-card p{color:rgba(247,244,238,0.62);font-size:14.5px;}
+
+  /* ===== DESTINATIONS ===== */
+  .dest-grid{
+    display:grid;
+    grid-template-columns:repeat(3,1fr);
+    gap:22px;
+  }
+  .dest-card{
+    background:var(--navy-2);
+    border:1px solid var(--line);
+    border-radius:16px;
+    overflow:hidden;
+    transition:transform .25s ease, box-shadow .25s ease;
+  }
+  .dest-card:hover{transform:translateY(-6px);box-shadow:0 20px 40px -20px rgba(0,0,0,0.6);}
+  .dest-photo{
+    width:100%;aspect-ratio:4/3;
+    background:linear-gradient(135deg, var(--navy-3), var(--navy));
+    position:relative;
+    display:flex;align-items:center;justify-content:center;
+    overflow:hidden;
+  }
+  .dest-photo img{width:100%;height:100%;object-fit:cover;}
+  .dest-photo .placeholder{
+    font-family:var(--font-mono);
+    font-size:11px;
+    color:rgba(247,244,238,0.35);
+    text-align:center;
+    padding:0 20px;
+    letter-spacing:0.05em;
+  }
+  .dest-badge{
+    position:absolute;top:12px;left:12px;
+    background:var(--red);color:#fff;
+    font-family:var(--font-mono);
+    font-size:11px;font-weight:700;
+    padding:5px 10px;border-radius:100px;
+  }
+  .dest-body{padding:18px 20px 20px;}
+  .dest-body h3{font-family:var(--font-display);font-size:19px;font-weight:700;margin-bottom:4px;}
+  .dest-body .country{font-size:12.5px;color:rgba(247,244,238,0.5);margin-bottom:14px;}
+  .dest-body .price{font-family:var(--font-mono);font-size:13px;color:var(--gold);margin-bottom:16px;}
+  .dest-actions{display:flex;gap:8px;}
+  .dest-actions a{
+    flex:1;
+    text-align:center;
+    font-size:13px;font-weight:600;
+    padding:10px 0;border-radius:8px;
+  }
+  .dest-actions .reserve{background:var(--teal);color:var(--navy);}
+  .dest-actions .reserve:hover{background:#03cfbe;}
+  .dest-actions .wa{background:rgba(37,211,102,0.15);color:#25D366;border:1px solid rgba(37,211,102,0.3);}
+  .dest-actions .wa:hover{background:rgba(37,211,102,0.25);}
+
+  /* ===== SERVICIOS ===== */
+  .services{
+    background:var(--navy-2);
+    border-top:1px solid var(--line);
+    border-bottom:1px solid var(--line);
+  }
+  .service-grid{
+    display:grid;
+    grid-template-columns:repeat(4,1fr);
+    gap:1px;
+    background:var(--line);
+    border:1px solid var(--line);
+    border-radius:14px;
+    overflow:hidden;
+  }
+  .service-item{
+    background:var(--navy-2);
+    padding:28px 22px;
+    display:flex;flex-direction:column;gap:10px;
+  }
+  .service-item .icon{font-size:24px;}
+  .service-item h4{font-family:var(--font-display);font-size:16px;font-weight:700;}
+  .service-item p{font-size:13px;color:rgba(247,244,238,0.55);}
+
+  /* ===== STEPS ===== */
+  .steps{display:grid;grid-template-columns:repeat(3,1fr);gap:30px;position:relative;}
+  .step{position:relative;padding-left:0;}
+  .step .step-num{
+    font-family:var(--font-mono);
+    font-size:44px;font-weight:700;
+    color:transparent;
+    -webkit-text-stroke:1.5px rgba(247,244,238,0.25);
+    margin-bottom:10px;
+    display:block;
+  }
+  .step h3{font-family:var(--font-display);font-size:20px;font-weight:700;margin-bottom:10px;}
+  .step p{color:rgba(247,244,238,0.6);font-size:14.5px;}
+
+  /* ===== CTA FINAL ===== */
+  .cta-final{
+    background:linear-gradient(120deg, var(--red), var(--red-dark));
+    border-radius:24px;
+    padding:64px 56px;
+    display:flex;justify-content:space-between;align-items:center;gap:40px;
+    position:relative;overflow:hidden;
+  }
+  .cta-final::before{
+    content:'';position:absolute;inset:0;
+    background:radial-gradient(circle at 85% 20%, rgba(255,255,255,0.15), transparent 55%);
+  }
+  .cta-final::after{
+    content:'✈';
+    position:absolute;
+    font-size:220px;
+    right:-30px;bottom:-70px;
+    color:rgba(255,255,255,0.06);
+    transform:rotate(-15deg);
+    pointer-events:none;
+  }
+  .cta-final-content{position:relative;max-width:480px;}
+  .eyebrow-light{color:rgba(255,255,255,0.85);}
+  .eyebrow-light::before{background:rgba(255,255,255,0.85);}
+  .cta-final h2{font-family:var(--font-display);font-size:clamp(24px,3vw,36px);font-weight:700;line-height:1.15;margin-top:10px;}
+  .cta-final-sub{font-size:14.5px;color:rgba(255,255,255,0.8);margin-top:12px;}
+  .cta-final .ctas{display:flex;gap:14px;position:relative;flex-shrink:0;}
+  .cta-final .btn-ghost{background:rgba(255,255,255,0.12);border-color:rgba(255,255,255,0.25);}
+  .cta-final .btn-whatsapp{box-shadow:0 8px 24px -8px rgba(0,0,0,0.4);}
+
+  /* ===== FOOTER ===== */
+  footer{padding:0;border-top:1px solid var(--line);margin-top:100px;}
+  .footer-top{
+    display:grid;
+    grid-template-columns:1.4fr 1fr 1fr;
+    gap:40px;
+    padding:56px 24px 40px;
+  }
+  .footer-brand p{font-size:13.5px;color:rgba(247,244,238,0.5);margin-top:14px;max-width:300px;line-height:1.6;}
+  .footer-col h5{
+    font-family:var(--font-mono);
+    font-size:11px;letter-spacing:0.1em;text-transform:uppercase;
+    color:rgba(247,244,238,0.4);margin-bottom:16px;
+  }
+  .footer-col{display:flex;flex-direction:column;gap:12px;}
+  .footer-col a{font-size:14px;color:rgba(247,244,238,0.7);transition:color .2s;}
+  .footer-col a:hover{color:var(--teal);}
+  .footer-bottom{
+    display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:14px;
+    padding:22px 24px;
+    border-top:1px solid var(--line);
+  }
+  .foot-left{font-size:13px;color:rgba(247,244,238,0.45);}
+  .foot-left a{color:var(--teal);}
+  .foot-legal{font-size:12px;color:rgba(247,244,238,0.32);max-width:440px;text-align:right;}
+
+  /* ===== FLOATING WHATSAPP ===== */
+  .fab-whatsapp{
+    position:fixed;bottom:26px;right:26px;z-index:200;
+    width:60px;height:60px;border-radius:50%;
+    background:#25D366;
+    display:flex;align-items:center;justify-content:center;
+    box-shadow:0 10px 30px -6px rgba(37,211,102,0.6);
+    animation:fabPulse 2.4s infinite;
+  }
+  @keyframes fabPulse{
+    0%{box-shadow:0 10px 30px -6px rgba(37,211,102,0.6), 0 0 0 0 rgba(37,211,102,0.5);}
+    70%{box-shadow:0 10px 30px -6px rgba(37,211,102,0.6), 0 0 0 16px rgba(37,211,102,0);}
+    100%{box-shadow:0 10px 30px -6px rgba(37,211,102,0.6), 0 0 0 0 rgba(37,211,102,0);}
+  }
+
+  /* ===== RESPONSIVE ===== */
+  @media (max-width:900px){
+    .nav-links{display:none;}
+    .hero .wrap{grid-template-columns:1fr;}
+    .props{grid-template-columns:1fr;}
+    .dest-grid{grid-template-columns:repeat(2,1fr);}
+    .service-grid{grid-template-columns:repeat(2,1fr);}
+    .steps{grid-template-columns:1fr;}
+    .cta-final{flex-direction:column;text-align:center;padding:44px 28px;}
+    .cta-final .ctas{flex-wrap:wrap;justify-content:center;}
+    .cta-final-content{max-width:100%;}
+    .footer-top{grid-template-columns:1fr;gap:30px;}
+    .foot-legal{text-align:left;max-width:100%;}
+  }
+  @media (max-width:560px){
+    .dest-grid{grid-template-columns:1fr;}
+    .service-grid{grid-template-columns:1fr;}
+    section{padding:70px 0;}
+    .cta-final{border-radius:18px;}
+  }
+
+  @media (prefers-reduced-motion: reduce){
+    *{animation-duration:0.001ms !important; animation-iteration-count:1 !important; transition-duration:0.001ms !important;}
+  }
+</style>
+</head>
+<body>
+
+<!-- ============ NAV ============ -->
+<nav id="nav">
+  <div class="wrap">
+    <div class="logo">Felipe<span>Asia Air</span></div>
+    <div class="nav-links">
+      <a href="#destinos">Destinos</a>
+      <a href="#servicios">Servicios</a>
+      <a href="#como-funciona">Cómo funciona</a>
+    </div>
+    <a class="nav-cta" id="navWhatsapp" href="https://wa.me/message/XKASC2BDGIH3L1" target="_blank" rel="noopener">Reservar por WhatsApp</a>
+  </div>
+</nav>
+
+<!-- ============ HERO ============ -->
+<header class="hero">
+  <div class="wrap">
+    <div>
+      <div class="eyebrow">Partner oficial AirAsia MOVE</div>
+      <h1>Tu próximo vuelo a <em>Asia</em> empieza con un mensaje</h1>
+      <p class="lead">Vuelos, hoteles y paquetes SNAP a los mejores precios de más de 700 aerolíneas. Yo me encargo de la ruta, tú solo empacas maletas.</p>
+      <div class="hero-ctas">
+        <a class="btn btn-primary" id="heroBook" href="https://airasia.prf.hn/click/camref:1100l5NwNC" target="_blank" rel="noopener">Cotizar mi viaje →</a>
+        <a class="btn btn-whatsapp" id="heroWhatsapp" href="https://wa.me/message/XKASC2BDGIH3L1" target="_blank" rel="noopener">💬 Escribir por WhatsApp</a>
+      </div>
+    </div>
+
+    <!-- SIGNATURE ELEMENT: split-flap departure board -->
+    <div class="board">
+      <div class="board-head"><span><span class="dot"></span>SALIDAS · CUPOS EN VIVO</span><span id="boardClock">--:--</span></div>
+      <div id="boardRows"></div>
+    </div>
+  </div>
+</header>
+
+<!-- ============ TICKER ============ -->
+<div class="ticker-strip">
+  <div class="ticker-track" id="tickerTrack"></div>
+</div>
+
+<!-- ============ VALUE PROPS ============ -->
+<section class="wrap">
+  <div class="section-head">
+    <div class="eyebrow">Por qué reservar conmigo</div>
+    <h2>Asesoría real, no un formulario más</h2>
+    <p>Como partner de AirAsia MOVE, tengo acceso directo a tarifas y disponibilidad. Tú me cuentas el plan, yo armo la mejor opción.</p>
+  </div>
+  <div class="props">
+    <div class="prop-card">
+      <div class="num">01 · TARIFAS</div>
+      <h3>Precios de agencia</h3>
+      <p>Acceso a más de 700 aerolíneas y 900.000 hoteles en todo el mundo, con combos SNAP que ahorran aún más en vuelo + hotel.</p>
+    </div>
+    <div class="prop-card">
+      <div class="num">02 · ACOMPAÑAMIENTO</div>
+      <h3>Atención directa</h3>
+      <p>Nada de esperar en fila de soporte. Me escribes por WhatsApp y yo reviso fechas, escalas y cambios contigo.</p>
+    </div>
+    <div class="prop-card">
+      <div class="num">03 · TODO INCLUIDO</div>
+      <h3>Más que el vuelo</h3>
+      <p>Traslados al aeropuerto, seguro de viaje, compras libres de impuestos y actividades en destino, todo coordinado en un solo lugar.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ============ DESTINOS ============ -->
+<section class="wrap" id="destinos">
+  <div class="section-head">
+    <div class="eyebrow">Destinos destacados</div>
+    <h2>Asia tiene un vuelo con tu nombre</h2>
+    <p>Estos son algunos de los destinos con mejores tarifas ahora mismo. Cambia las fotos por las tuyas y ajusta precios cuando quieras.</p>
+  </div>
+  <div class="dest-grid" id="destGrid"></div>
+</section>
+
+<!-- ============ SERVICIOS ============ -->
+<section class="services" id="servicios">
+  <div class="wrap">
+    <div class="section-head">
+      <div class="eyebrow">Ecosistema AirAsia MOVE</div>
+      <h2>Todo tu viaje, en una sola app</h2>
+      <p>Como partner tengo acceso al ecosistema completo de AirAsia MOVE para armar tu viaje de punta a punta.</p>
+    </div>
+    <div class="service-grid">
+      <div class="service-item"><div class="icon">✈️</div><h4>Vuelos</h4><p>Más de 700 aerolíneas, ida y vuelta o solo ida.</p></div>
+      <div class="service-item"><div class="icon">📦</div><h4>SNAP Vuelo + Hotel</h4><p>Paquetes combinados con el mayor ahorro.</p></div>
+      <div class="service-item"><div class="icon">🏨</div><h4>Hoteles</h4><p>Más de 900.000 alojamientos en el mundo.</p></div>
+      <div class="service-item"><div class="icon">🚗</div><h4>Traslados</h4><p>AirAsia Ride, del aeropuerto a tu hotel.</p></div>
+      <div class="service-item"><div class="icon">🎟️</div><h4>Pase ASEAN</h4><p>Vuela más y desbloquea trayectos gratis en la región.</p></div>
+      <div class="service-item"><div class="icon">🛍️</div><h4>Libre de impuestos</h4><p>Compra en línea, recoge a bordo.</p></div>
+      <div class="service-item"><div class="icon">🎭</div><h4>Eventos y actividades</h4><p>Planes en destino según tus intereses.</p></div>
+      <div class="service-item"><div class="icon">🛡️</div><h4>Seguro de viaje</h4><p>Tranquilidad para vos y quienes te acompañan.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ CÓMO FUNCIONA ============ -->
+<section class="wrap" id="como-funciona">
+  <div class="section-head">
+    <div class="eyebrow">Reservar es simple</div>
+    <h2>De la idea al embarque en 3 pasos</h2>
+  </div>
+  <div class="steps">
+    <div class="step">
+      <span class="step-num">01</span>
+      <h3>Cuéntame tu plan</h3>
+      <p>Fechas, destino y presupuesto aproximado. Por WhatsApp o con el botón de cotización.</p>
+    </div>
+    <div class="step">
+      <span class="step-num">02</span>
+      <h3>Te armo la mejor opción</h3>
+      <p>Comparo vuelos, combos SNAP y hoteles, y te envío 2 o 3 alternativas claras.</p>
+    </div>
+    <div class="step">
+      <span class="step-num">03</span>
+      <h3>Confirmas y viajas</h3>
+      <p>Aseguramos tu reserva, sumamos extras si los necesitas, y quedas listo para volar.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ============ CTA FINAL ============ -->
+<section class="wrap">
+  <div class="cta-final">
+    <div class="cta-final-content">
+      <div class="eyebrow eyebrow-light">Cupos limitados esta semana</div>
+      <h2>¿Ya tienes fecha en mente?<br>Empecemos a cotizar tu vuelo a Asia hoy.</h2>
+      <p class="cta-final-sub">Respuesta el mismo día. Sin compromiso, sin letra pequeña.</p>
+    </div>
+    <div class="ctas">
+      <a class="btn btn-ghost" id="ctaBook" href="https://airasia.prf.hn/click/camref:1100l5NwNC" target="_blank" rel="noopener">Ver vuelos</a>
+      <a class="btn btn-whatsapp" id="ctaWhatsapp" href="https://wa.me/message/XKASC2BDGIH3L1" target="_blank" rel="noopener">💬 WhatsApp directo</a>
+    </div>
+  </div>
+</section>
+
+<!-- ============ FOOTER ============ -->
+<footer>
+  <div class="wrap footer-top">
+    <div class="footer-brand">
+      <div class="logo">Fecar1951<span>Asia Air</span></div>
+      <p>Partner oficial AirAsia MOVE. Vuelos, hoteles y paquetes a toda Asia, con acompañamiento personalizado de principio a fin.</p>
+    </div>
+    <div class="footer-col">
+      <h5>Explorar</h5>
+      <a href="#destinos">Destinos</a>
+      <a href="#servicios">Servicios</a>
+      <a href="#como-funciona">Cómo funciona</a>
+    </div>
+    <div class="footer-col">
+      <h5>Contacto</h5>
+      <a href="https://wa.me/message/XKASC2BDGIH3L1" id="footWhatsapp" target="_blank" rel="noopener">WhatsApp</a>
+      <a href="https://airasia.prf.hn/click/camref:1100l5NwNC" target="_blank" rel="noopener">Reservar vuelo</a>
+    </div>
+  </div>
+  <div class="wrap footer-bottom">
+    <div class="foot-left">Diseñó <a href="https://github.com/fecar1951" target="_blank" rel="noopener">fecar1951</a></div>
+    <div class="foot-legal">Precios y disponibilidad sujetos a cambios de AirAsia. Este sitio es un canal de asesoría de viajes independiente.</div>
+  </div>
+</footer>
+
+<a class="fab-whatsapp" id="fabWhatsapp" href="https://wa.me/message/XKASC2BDGIH3L1" target="_blank" rel="noopener" aria-label="Escribir por WhatsApp">
+  <svg width="30" height="30" viewBox="0 0 24 24" fill="none"><path d="M17.5 14.4c-.3-.1-1.7-.8-2-.9-.3-.1-.5-.1-.7.1-.2.3-.7.9-.9 1.1-.2.2-.3.2-.6.1-.3-.1-1.3-.5-2.4-1.5-.9-.8-1.5-1.8-1.7-2.1-.2-.3 0-.5.1-.6.1-.1.3-.3.4-.5.1-.1.2-.3.3-.5.1-.2 0-.4 0-.5-.1-.1-.7-1.6-.9-2.2-.2-.6-.5-.5-.7-.5h-.6c-.2 0-.5.1-.8.4-.3.3-1 1-1 2.4s1.1 2.8 1.2 3c.1.2 2.1 3.2 5.1 4.4.7.3 1.3.5 1.7.6.7.2 1.4.2 1.9.1.6-.1 1.7-.7 2-1.4.2-.6.2-1.2.2-1.3-.1-.1-.3-.2-.6-.3z" fill="#0a1f2e"/><path d="M12 2C6.5 2 2 6.5 2 12c0 1.9.5 3.6 1.5 5.2L2 22l4.9-1.4A9.9 9.9 0 0 0 12 22c5.5 0 10-4.5 10-10S17.5 2 12 2zm0 18.2c-1.7 0-3.3-.5-4.7-1.3l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 20.2 12c0 4.5-3.7 8.2-8.2 8.2z" fill="#0a1f2e"/></svg>
+</a>
+
+<script>
+/* =========================================================
+   CONFIG — editá acá los datos reales del negocio
+   ========================================================= */
+const CONFIG = {
+  whatsappNumber: "573018958799", // <-- poné tu número con indicativo, sin + ni espacios
+  whatsappMessage: "Hola Felipe! Quiero cotizar un vuelo a Asia ✈️",
+  bookingLink: "https://airasia.prf.hn/click/camref:1100l5NwNC/creativeref:1011l178088", // <-- tu link de afiliado (Partnerize)
+  destinations: [
+    { name:"Bali",        country:"Indonesia",   price:"Desde $1.450.000 COP", image:"/bali.jpg", badge:"Popular" },
+    { name:"Phuket",      country:"Tailandia",    price:"Desde $1.290.000 COP", image:"/phuket.jpg", badge:"Playa" },
+    { name:"Seúl",        country:"Corea del Sur",price:"Desde $1.680.000 COP", image:"/seul.jpg", badge:"Otoño" },
+    { name:"Kuala Lumpur",country:"Malasia",      price:"Desde $1.190.000 COP", image:"/kuala.jpg", badge:"Hub AirAsia" },
+    { name:"Taipéi",      country:"Taiwán",       price:"Desde $1.350.000 COP", image:"/taipei.jpg", badge:"Nuevo" },
+    { name:"Tokio",       country:"Japón",        price:"Desde $1.920.000 COP", image:"/tokia.jpg", badge:"Bucket list" }
+  ],
+  tickerItems: [
+    "Kuala Lumpur → Taipéi desde $383 MYR",
+    "Phuket · Seúl · China desde $206 MYR",
+    "SNAP Vuelo + Hotel con ahorro extra",
+    "Pase ASEAN: vuela más, paga menos",
+    "Cupos limitados — reserva por WhatsApp"
+  ],
+  boardRows: [
+    { flight:"AK 204", dest:"Bali",         sub:"Denpasar (DPS)", status:"CUPOS",     tone:"" },
+    { flight:"AK 118", dest:"Phuket",       sub:"Phuket (HKT)",   status:"DESDE $206",tone:"gold" },
+    { flight:"AK 077", dest:"Seúl",         sub:"Incheon (ICN)",  status:"CUPOS",     tone:"" },
+    { flight:"AK 355", dest:"Kuala Lumpur", sub:"KLIA (KUL)",     status:"HUB",       tone:"red" },
+    { flight:"AK 512", dest:"Taipéi",       sub:"Taoyuan (TPE)",  status:"DESDE $383",tone:"gold" }
+  ]
+};
+
+function waLink(customMsg){
+  const msg = encodeURIComponent(customMsg || CONFIG.whatsappMessage);
+  return `https://wa.me/${CONFIG.whatsappNumber}?text=${msg}`;
+}
+
+// Wire up all WhatsApp + booking links
+document.querySelectorAll('#navWhatsapp,#heroWhatsapp,#ctaWhatsapp,#footWhatsapp,#fabWhatsapp').forEach(el=>{
+  el.href = waLink();
+});
+document.querySelectorAll('#heroBook,#ctaBook').forEach(el=>{
+  el.href = CONFIG.bookingLink;
+});
+
+// Nav scroll state
+window.addEventListener('scroll', ()=>{
+  document.getElementById('nav').classList.toggle('scrolled', window.scrollY > 40);
+});
+
+// Departure board clock
+function updateClock(){
+  const d = new Date();
+  document.getElementById('boardClock').textContent =
+    d.getHours().toString().padStart(2,'0') + ':' + d.getMinutes().toString().padStart(2,'0');
+}
+updateClock();
+setInterval(updateClock, 30000);
+
+// Render board rows
+const boardRows = document.getElementById('boardRows');
+CONFIG.boardRows.forEach(r=>{
+  const row = document.createElement('div');
+  row.className = 'row';
+  row.innerHTML = `
+    <div class="flight-no">${r.flight}</div>
+    <div class="dest">${r.dest}<small>${r.sub}</small></div>
+    <div class="flap ${r.tone}">${r.status}</div>
+  `;
+  boardRows.appendChild(row);
+});
+
+// Periodically "flip" a random flap for life
+setInterval(()=>{
+  const flaps = document.querySelectorAll('.flap');
+  const flap = flaps[Math.floor(Math.random()*flaps.length)];
+  flap.classList.remove('flip');
+  void flap.offsetWidth; // restart animation
+  flap.classList.add('flip');
+}, 2600);
+
+// Ticker (duplicated for seamless loop)
+const tickerTrack = document.getElementById('tickerTrack');
+const items = [...CONFIG.tickerItems, ...CONFIG.tickerItems];
+items.forEach(t=>{
+  const span = document.createElement('span');
+  span.textContent = t;
+  tickerTrack.appendChild(span);
+});
+
+// Render destination cards
+const destGrid = document.getElementById('destGrid');
+CONFIG.destinations.forEach(d=>{
+  const card = document.createElement('div');
+  card.className = 'dest-card';
+  card.innerHTML = `
+    <div class="dest-photo">
+      <span class="dest-badge">${d.badge}</span>
+      ${d.image ? `<img src="${d.image}" alt="${d.name}, ${d.country}">` : `<div class="placeholder">📷<br>Poné acá tu foto de<br>${d.name}</div>`}
+    </div>
+    <div class="dest-body">
+      <h3>${d.name}</h3>
+      <div class="country">${d.country}</div>
+      <div class="price">${d.price}</div>
+      <div class="dest-actions">
+        <a class="reserve" href="${CONFIG.bookingLink}" target="_blank" rel="noopener">Reservar</a>
+        <a class="wa" href="${waLink('Hola Felipe! Quiero info del viaje a ' + d.name)}" target="_blank" rel="noopener">WhatsApp</a>
+      </div>
+    </div>
+  `;
+  destGrid.appendChild(card);
+});
+</script>
+</body>
+</html>
